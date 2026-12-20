@@ -1,0 +1,565 @@
+/* Opening */
+#hero {
+  background:
+    radial-gradient(ellipse 44% 56% at 83% 55%, #aa4e2599, transparent),
+    radial-gradient(ellipse 30% 40% at 58% 83%, #70260866, transparent), #110d0c;
+}
+.silk {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, #0006, #0003 29%, black 53%);
+}
+#hero .baseline {
+  text-shadow: 0 1px 4px #100b09;
+}
+#hero .baseline a,
+#hero .baseline > span {
+  background: #130e0cd1;
+  border-radius: 24px;
+  padding: 6px 12px;
+}
+h1 span {
+  display: block;
+}
+h1 em {
+  width: fit-content;
+  position: relative;
+}
+h1 em:after {
+  position: absolute;
+  content: "";
+  width: 0.28em;
+  height: 0.28em;
+  right: -0.38em;
+  top: 0.08em;
+  background: var(--accent);
+  clip-path: polygon(
+    50% 0,
+    57% 35%,
+    64% 43%,
+    100% 50%,
+    64% 57%,
+    57% 65%,
+    50% 100%,
+    43% 65%,
+    36% 57%,
+    0 50%,
+    36% 43%,
+    43% 35%
+  );
+}
+@media (prefers-reduced-motion: no-preference) {
+  h1 span,
+  h1 em {
+    animation: arrive 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  h1 em {
+    animation-delay: 0.1s;
+  }
+  h1 em:after {
+    animation: glint 8s infinite ease-in-out;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      translate: 0 35px;
+      filter: blur(6px);
+    }
+  }
+  @keyframes glint {
+    0%,
+    65% {
+      rotate: 0deg;
+    }
+    100% {
+      rotate: 90deg;
+    }
+  }
+}
+@media (max-width: 760px) {
+  #hero {
+    background:
+      radial-gradient(ellipse 80% 36% at 54% 32%, #90401e88, transparent),
+      #110d0c;
+  }
+  .silk {
+    top: 44px;
+    height: min(100vw, 48svh);
+    mask-image: linear-gradient(black 88%, transparent);
+  }
+  #hero .baseline a,
+  #hero .baseline > span {
+    padding: 0;
+    background: none;
+  }
+}
+
+/* Solveda case studies */
+#projects h2 em, #profile h2 em {
+  margin-left: 0.07em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fields > * {
+    animation: arrive 0.4s ease-out backwards;
+  }
+  .fields i:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .fields i:nth-child(3) {
+    animation-delay: 0.16s;
+  }
+}
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 6vw;
+}
+.story h2 {
+  font-size: clamp(56px, 7.1vw, 132px);
+}
+.story p {
+  font-size: clamp(16px, 1.2vw, 21px);
+}
+.story .label,
+#projects > .label {
+  text-wrap: balance;
+}
+.story .exhibit,
+.exhibit {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  min-width: 0;
+  background: linear-gradient(140deg, #3c2620eb, #1b1311f5 62%);
+  border: 1px solid #ffb58142;
+  border-radius: 24px;
+  box-shadow:
+    0 32px 70px #08040350,
+    inset 0 1px 0 #fff1;
+  padding: clamp(18px, 2.3vw, 46px);
+  overflow: hidden;
+  text-shadow: none;
+}
+.exhibit-head,
+.explain,
+.store-nav,
+.wallet,
+.results,
+.trace-key,
+.impact-stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.exhibit-head,
+.trace-key,
+.exhibit small,
+.results,
+.dial > div {
+  font: 12px/1.45 monospace;
+  letter-spacing: 0.04em;
+  color: #d3b9a6;
+}
+.exhibit-head > span {
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+.switch {
+  display: flex;
+  background: #110c0bc9;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 4px;
+}
+.switch button {
+  padding: 8px 14px;
+  border-radius: 24px;
+  font:
+    600 13px "Manrope Variable",
+    sans-serif;
+}
+.switch [aria-pressed="true"] {
+  background: var(--accent);
+  color: #22100c;
+}
+.exhibit small {
+  display: block;
+  margin-top: 18px;
+  font-size: 11px;
+  letter-spacing: 0;
+}
+.store {
+  margin: 28px auto;
+  width: 95%;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #1b1110;
+  overflow: hidden;
+  box-shadow: 0 15px 24px #0003;
+}
+.store-nav {
+  padding: 12px 18px;
+  background: #ffb68413;
+  font: 12px monospace;
+  justify-content: flex-start;
+}
+.store-nav svg {
+  margin-left: auto;
+}
+.store-nav span {
+  color: var(--accent);
+  letter-spacing: 3px;
+}
+.product {
+  padding: 5%;
+  display: grid;
+  grid-template-columns: 0.9fr 1fr;
+  gap: 6%;
+}
+.static-part,
+.live-part {
+  border: 1px solid transparent;
+  border-radius: 9px;
+  opacity: 0.5;
+  transition:
+    background 0.4s,
+    opacity 0.4s,
+    border-color 0.4s;
+}
+.server .static-part,
+.client .live-part {
+  background: #ff975f16;
+  border-color: #fc9f69ab;
+  opacity: 1;
+}
+.product > .static-part {
+  display: grid;
+  place-items: center;
+  background-image: radial-gradient(#ff955136, transparent);
+}
+.product svg {
+  width: 72%;
+  height: auto;
+  color: var(--accent);
+}
+.product-info > div {
+  padding: 9px;
+  font-size: clamp(11px, 1.1vw, 18px);
+}
+.product-info i,
+.fields i {
+  display: block;
+  width: 85%;
+  height: 5px;
+  border-radius: 6px;
+  background: #ffcb9c69;
+  margin-top: 8px;
+}
+.product-info i:last-child {
+  width: 60%;
+}
+.live-part {
+  margin-top: 6px;
+}
+.live-part b {
+  display: block;
+  margin-top: 8px;
+  padding: 8px 4px;
+  background: var(--accent);
+  color: #361f15;
+  text-align: center;
+  border-radius: 5px;
+}
+.explain {
+  align-items: flex-start;
+  justify-content: flex-start;
+  margin-top: 24px;
+}
+.explain svg,
+.wallet svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.explain p,
+.story .explain p {
+  font-size: 15px;
+  line-height: 1.55;
+  margin-top: 6px;
+  max-width: none;
+}
+.explain strong {
+  font-size: clamp(17px, 1.5vw, 26px);
+}
+.trace {
+  display: block;
+  width: 100%;
+  margin-top: 24px;
+  overflow: visible;
+}
+.trace-key span:first-child {
+  color: var(--accent);
+}
+.dial {
+  margin: 36px auto 24px;
+  position: relative;
+  width: 78%;
+}
+.dial svg {
+  display: block;
+}
+.dial > div {
+  position: absolute;
+  inset: 20% 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+}
+.dial strong {
+  font:
+    italic clamp(45px, 5.8vw, 105px)/1 "Instrument Serif",
+    serif;
+  color: var(--cream);
+}
+.results span {
+  display: grid;
+  gap: 4px;
+}
+.results b {
+  font:
+    600 clamp(18px, 2vw, 36px) "Manrope Variable",
+    sans-serif;
+  color: var(--cream);
+}
+.wallet {
+  justify-content: flex-start;
+  margin: 32px 0 14px;
+  font-weight: 650;
+}
+.wallet svg:last-child:not(:first-child) {
+  margin-left: auto;
+}
+.fields {
+  height: 100px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.fields i {
+  margin: 0;
+  width: auto;
+  border: 1px solid var(--line);
+  height: auto;
+  background: #fff1;
+}
+.fields i:first-child,
+.fields b {
+  grid-column: 1/-1;
+}
+.fields b {
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--accent);
+  background: #ff9b5714;
+}
+.impact-stat {
+  margin-top: 22px;
+  justify-content: start;
+  font-weight: 600;
+}
+.impact-stat em {
+  margin: 0;
+  font-size: clamp(50px, 5vw, 88px);
+}
+@media (max-width: 1000px) {
+  .exhibit-head {
+    flex-direction: column;
+    align-items: start;
+  }
+  .story h2 {
+    font-size: 6.9vw;
+  }
+}
+@media (max-width: 760px) {
+  .story {
+    grid-template-columns: 100%;
+    gap: 32px;
+    padding-block: 94px 42px;
+  }
+  .story h2 {
+    font-size: clamp(50px, 12vw, 80px);
+  }
+  .story .exhibit,
+  .exhibit {
+    padding: 18px;
+  }
+  .store {
+    width: 100%;
+  }
+  .exhibit-head {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .switch button {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+  .exhibit-head > span {
+    font-size: 10px;
+  }
+  .dial strong {
+    font-size: 14vw;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .story > div:first-child,
+    .exhibit {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 52%;
+    }
+  }
+}
+
+#analytics {
+  scroll-margin-top: 85px;
+}
+#analytics h3 {
+  margin-top: 18px;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+#analytics code {
+  color: var(--accent);
+  font-size: 0.95em;
+}
+.analytics .exhibit-head {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.analytics .exhibit-head span:last-child {
+  color: var(--accent);
+}
+.funnel {
+  display: grid;
+  gap: 6px;
+  margin: 22px 0 0;
+}
+.funnel button {
+  position: relative;
+  isolation: isolate;
+  justify-content: space-between;
+  padding: 13px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: #100a0980;
+  font-size: 14px;
+  text-align: left;
+}
+.funnel i {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #ff996627;
+  border-radius: 7px;
+  transform-origin: left;
+}
+.funnel button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--cream);
+}
+.funnel button[aria-pressed="true"] i {
+  background: linear-gradient(90deg,#9d4729,#b65a2d99);
+}
+.analytics small {
+  margin-top: 10px;
+}
+.event-flow {
+  display: flex;
+  align-items: center;
+  margin: 26px 0;
+}
+.event-flow span {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  font: 12px monospace;
+  min-width: 17%;
+}
+.event-flow svg {
+  color: var(--accent);
+}
+.event-flow i {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  margin: 0 8px 20px;
+  background: #ffb38861;
+}
+.analytics p {
+  font-size: 15px;
+  margin-top: 8px;
+  max-width: none;
+  min-height: 5em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .event-flow i:after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+    animation: send-event 0.65s ease-in-out both;
+  }
+  .event-flow i:last-of-type:after {
+    animation-delay: 0.65s;
+  }
+  @keyframes send-event {
+    from { left: 0; opacity: 0; }
+    25%, 75% { opacity: 1; }
+    to { left: 100%; opacity: 0; }
+  }
+  @supports (animation-timeline: view()) {
+    .funnel i {
+      animation: fill-funnel linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+    @keyframes fill-funnel {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+  }
+}
+
+/* Keep the footer in flow even when contact actions wrap. */
+#contact {
+  padding-bottom: 28px;
+  gap: 54px;
+}
+#contact > div:first-child {
+  margin: auto 0;
+}
+#contact .baseline {
+  position: relative;
+  inset: auto;
+  z-index: 3;
+  width: 100%;
+  border-top: 1px solid var(--line);
+  padding: 20px 0 0;
+  flex-wrap: wrap;
+}
+#contact .baseline a {
+  min-height: 44px;
+}
